@@ -45,6 +45,12 @@ filtered_df = df[
 st.subheader("📋 Dataset Preview")
 
 st.dataframe(filtered_df)
+st.info("""
+### 📌 Dataset Insight
+- This table displays the customer records after applying the selected filters.
+- Users can interactively explore customer information such as Age, Gender, Annual Income, and Spending Score.
+- The displayed data changes dynamically based on the selected filters.
+""")
 
 # Dashboard Summary
 st.divider()
@@ -57,6 +63,13 @@ col1.metric("👥 Total Customers", len(filtered_df))
 col2.metric("🎂 Average Age", round(filtered_df["Age"].mean(), 2))
 col3.metric("💰 Average Income", round(filtered_df["Annual Income (k$)"].mean(), 2))
 col4.metric("🛒 Average Spending", round(filtered_df["Spending Score (1-100)"].mean(), 2))
+st.success(f"""
+### 📈 Summary Insight
+- Total Customers: **{len(filtered_df)}**
+- Average Age: **{round(filtered_df['Age'].mean(),2)} years**
+- Average Income: **{round(filtered_df['Annual Income (k$)'].mean(),2)} k$**
+- Average Spending Score: **{round(filtered_df['Spending Score (1-100)'].mean(),2)}**
+""")
 
 # Customer Analysis
 st.divider()
@@ -91,6 +104,12 @@ with right:
     )
 
     st.plotly_chart(bar_fig, use_container_width=True)
+    st.success("""
+### 📌 Outcome
+- The bar chart clearly compares the number of male and female customers.
+- A taller bar indicates a larger customer base for that gender.
+- This helps businesses understand customer demographics.
+""")
 
 # Age Distribution
 st.divider()
@@ -106,6 +125,12 @@ age_fig = px.histogram(
 )
 
 st.plotly_chart(age_fig, use_container_width=True)
+st.info(f"""
+### 📌 Outcome
+- Average Customer Age: **{round(filtered_df['Age'].mean(),2)} years**
+- The histogram shows which age groups visit the mall most frequently.
+- Businesses can target advertisements based on the dominant age group.
+""")
 
 # Income Distribution
 st.divider()
@@ -121,6 +146,12 @@ income_fig = px.histogram(
 )
 
 st.plotly_chart(income_fig, use_container_width=True)
+st.success(f"""
+### 💰 Outcome
+- Average Annual Income: **{round(filtered_df['Annual Income (k$)'].mean(),2)} k$**
+- This graph shows how customer income is distributed.
+- High-income customers can be targeted with premium products.
+""")
 
 # Spending Score Distribution
 st.divider()
@@ -136,6 +167,12 @@ spending_fig = px.histogram(
 )
 
 st.plotly_chart(spending_fig, use_container_width=True)
+st.info(f"""
+### 🛒 Outcome
+- Average Spending Score: **{round(filtered_df['Spending Score (1-100)'].mean(),2)}**
+- Customers with higher spending scores are more valuable.
+- These customers can be rewarded with loyalty programs.
+""")
 
 # Income vs Spending
 st.divider()
@@ -152,6 +189,13 @@ scatter_fig = px.scatter(
 )
 
 st.plotly_chart(scatter_fig, use_container_width=True)
+st.success("""
+### 📍 Outcome
+- Each dot represents one customer.
+- Customers with high income and high spending are potential VIP customers.
+- Customers with high income but low spending may need promotional offers.
+- This visualization helps identify different customer behaviors.
+""")
 
 # K-Means Clustering
 st.divider()
@@ -187,6 +231,13 @@ cluster_fig = px.scatter(
 )
 
 st.plotly_chart(cluster_fig, use_container_width=True)
+st.info("""
+### 🤖 Machine Learning Outcome
+- The K-Means algorithm divided customers into **5 distinct clusters**.
+- Customers in the same cluster have similar purchasing behavior.
+- Businesses can create personalized marketing strategies for each cluster.
+- Customer segmentation improves customer satisfaction and business profits.
+""")
 st.divider()
 
 st.subheader("📋 Cluster Summary")
@@ -202,6 +253,12 @@ summary = (
 )
 
 st.dataframe(summary)
+st.success("""
+### 📋 Cluster Analysis
+- This table shows the average Age, Income, and Spending Score of each cluster.
+- Businesses can easily compare customer groups.
+- Each cluster represents a unique customer segment with different characteristics.
+""")
 
 
 csv = cluster_df.to_csv(index=False).encode("utf-8")
@@ -213,4 +270,30 @@ st.download_button(
     mime="text/csv"
 )
 st.divider()
+st.divider()
+
+st.header("💡 Business Recommendations")
+
+st.success("""
+### Key Findings
+
+✅ Customers are successfully segmented using Machine Learning.
+
+✅ High-income and high-spending customers should receive VIP memberships.
+
+✅ High-income but low-spending customers should receive personalized discounts.
+
+✅ Regular customers can be encouraged through loyalty and reward programs.
+
+✅ Customer segmentation enables businesses to:
+- Improve customer satisfaction
+- Increase sales
+- Enhance targeted marketing
+- Optimize promotional campaigns
+- Make better business decisions
+
+### Conclusion
+
+This dashboard demonstrates how Machine Learning and Data Visualization can help businesses understand customer behavior and make data-driven decisions.
+""")
 
